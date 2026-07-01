@@ -4,7 +4,7 @@ A market-risk toolkit that estimates **Value at Risk (VaR)** and **Expected Shor
 for marine bunker fuel prices, built on **7 years of public daily price data**.
 
 Unlike a textbook VaR demo, this project runs on real market data and is deliberately honest
-about model quality — it *backtests* every model and reports which ones actually hold up,
+about model quality . It *backtests* every model and reports which ones actually hold up,
 rather than presenting a single headline number.
 
 ---
@@ -26,7 +26,7 @@ The static historical model gets the breach *count* right but the breaches **clu
 — a flat 250-day window reacts slowly when volatility spikes (COVID 2020, the 2022 oil surge),
 so violations bunch up. Making volatility reactive (**EWMA**, RiskMetrics lambda=0.94) helps the
 clustering, but a thin Gaussian tail then lets too many breaches through. Only combining *both*
-fixes — volatility-reactivity **and** a Student-t fat tail (**EWMA-t**) — passes both tests.
+fixes — volatility-reactivity **and** a Student-t fat tail (**EWMA-t**) passes both tests.
 
 Each model fixes one flaw and exposes the next, until the model that respects both properties
 of the data (changing volatility *and* fat tails) is the one that survives.
