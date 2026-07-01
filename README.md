@@ -23,10 +23,10 @@ walk-forward over ~1,500 out-of-sample days gives a clear, layered result:
 *(p-values: above 0.05 = pass, below = fail.)*
 
 The static historical model gets the breach *count* right but the breaches **cluster in time**
-— a flat 250-day window reacts slowly when volatility spikes (COVID 2020, the 2022 oil surge),
+—> a flat 250-day window reacts slowly when volatility spikes (COVID 2020, the 2022 oil surge),
 so violations bunch up. Making volatility reactive (**EWMA**, RiskMetrics lambda=0.94) helps the
 clustering, but a thin Gaussian tail then lets too many breaches through. Only combining *both*
-fixes — volatility-reactivity **and** a Student-t fat tail (**EWMA-t**) passes both tests.
+fixes , volatility-reactivity **and** a Student-t fat tail (**EWMA-t**), passes both tests.
 
 Each model fixes one flaw and exposes the next, until the model that respects both properties
 of the data (changing volatility *and* fat tails) is the one that survives.
